@@ -1,0 +1,58 @@
+name: Bug
+description: A transition looks wrong, crashes, or behaves differently from its documentation
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Material Motion version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: compose
+    attributes:
+      label: Compose BOM or Material 3 version
+      placeholder: BOM 2026.12.00
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Pixel 10, Android 17
+    validations:
+      required: true
+  - type: dropdown
+    id: pattern
+    attributes:
+      label: Pattern
+      multiple: true
+      options:
+        - Shared axis
+        - Fade through
+        - Fade
+        - Container transform
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Include the steps. A short recording helps.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      description: The smallest composable that reproduces it. Leave out private data.
+      render: kotlin
+    validations:
+      required: true
+  - type: textarea
+    id: motion
+    attributes:
+      label: Motion settings
+      description: The MotionScheme you use, the layout direction, and whether system animations are turned off or slowed down.

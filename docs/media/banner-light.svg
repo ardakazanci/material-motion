@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+  <title id="t">Material Motion</title>
+  <desc id="d">An illustration of three transition patterns: shared axis, fade through and container transform.</desc>
+  <style>
+    text { font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .title { font-size: 54px; font-weight: 600; fill: #1D1B20; letter-spacing: -1px; }
+    .sub { font-size: 21px; fill: #49454F; }
+    .label { font-size: 17px; fill: #49454F; text-anchor: middle; }
+    .tile { fill: #ECE6F0; }
+    .a { fill: #6750A4; }
+    .b { fill: #7D5260; }
+    .item { transform-box: fill-box; transform-origin: center; animation: 5s infinite both; }
+    .axis-a { animation-name: axis-a; } .axis-b { animation-name: axis-b; }
+    .fade-a { animation-name: fade-a; } .fade-b { animation-name: fade-b; }
+    .container { animation: container 5s cubic-bezier(.2, 0, 0, 1) infinite both; }
+    @keyframes axis-a {
+      0%, 38% { opacity: 1; transform: none; }
+      42% { opacity: 0; transform: translateX(-30px); }
+      88% { opacity: 0; transform: translateX(-30px); }
+      96%, 100% { opacity: 1; transform: none; }
+    }
+    @keyframes axis-b {
+      0%, 42% { opacity: 0; transform: translateX(30px); }
+      50%, 84% { opacity: 1; transform: none; }
+      88%, 100% { opacity: 0; transform: translateX(30px); }
+    }
+    @keyframes fade-a {
+      0%, 38% { opacity: 1; transform: none; }
+      42% { opacity: 0; transform: none; }
+      88% { opacity: 0; transform: scale(.92); }
+      96%, 100% { opacity: 1; transform: none; }
+    }
+    @keyframes fade-b {
+      0%, 42% { opacity: 0; transform: scale(.92); }
+      50%, 84% { opacity: 1; transform: none; }
+      88%, 100% { opacity: 0; transform: none; }
+    }
+    @keyframes container {
+      0%, 38% { x: 1080px; y: 178px; width: 56px; height: 56px; rx: 18px; }
+      50%, 84% { x: 984px; y: 82px; width: 152px; height: 152px; rx: 24px; }
+      96%, 100% { x: 1080px; y: 178px; width: 56px; height: 56px; rx: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .item, .container { animation: none; } .axis-b, .fade-b { opacity: 0; } }
+  </style>
+  <rect width="1200" height="360" rx="32" fill="#F7F2FA"/>
+  <text class="title" x="64" y="168">Material Motion</text>
+  <text class="sub" x="66" y="210">Material 3 transitions for Jetpack Compose</text>
+  <g>
+    <rect class="tile" x="552" y="66" width="184" height="184" rx="32"/>
+    <circle class="item a axis-a" cx="644" cy="158" r="44"/>
+    <rect class="item b axis-b" x="602" y="116" width="84" height="84" rx="24"/>
+    <text class="label" x="644" y="288">Shared axis</text>
+  </g>
+  <g>
+    <rect class="tile" x="760" y="66" width="184" height="184" rx="32"/>
+    <circle class="item a fade-a" cx="852" cy="158" r="44"/>
+    <rect class="item b fade-b" x="810" y="116" width="84" height="84" rx="24"/>
+    <text class="label" x="852" y="288">Fade through</text>
+  </g>
+  <g>
+    <rect class="tile" x="968" y="66" width="184" height="184" rx="32"/>
+    <rect class="container a" x="1080" y="178" width="56" height="56" rx="18"/>
+    <text class="label" x="1060" y="288">Container transform</text>
+  </g>
+</svg>
