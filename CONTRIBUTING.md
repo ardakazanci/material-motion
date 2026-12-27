@@ -4,7 +4,16 @@ Every change follows the same path: issue, pull request, merge.
 
 ## 1. Start from an issue
 
-Look through the [open issues](https://github.com/ardakazanci/material-motion/issues) first. If yours is new, open one with the bug, feature or task form. Leave a comment before you start, so that two people don't work on the same thing.
+Look through the [open issues](https://github.com/ardakazanci/material-motion/issues) first. If yours is new, open one with the bug, feature or task form.
+
+Claim the issue before you start, so that two people don't work on the same thing. Write one of these commands as a new comment, with nothing else in it:
+
+| Command | What it does |
+|---|---|
+| `/claim` | Assigns the issue to you, if nobody has it yet |
+| `/unclaim` | Gives it back, so that someone else can take it |
+
+A thumbs up on your comment means that it worked. If you can't finish, share how far you got and use `/unclaim`.
 
 A good issue describes the problem, where to start, and what has to be true when it is done.
 

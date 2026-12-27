@@ -1,0 +1,58 @@
+name: Issue claims
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  claim:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.event.comment.user.type == 'User' &&
+      (startsWith(github.event.comment.body, '/claim') || startsWith(github.event.comment.body, '/unclaim'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    # One claim at a time per issue, in the order they were written.
+    concurrency:
+      group: issue-claims-${{ github.event.issue.number }}
+      queue: max
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { comment } = context.payload;
+            const user = comment.user.login;
+            const command = comment.body.trim();
+            if (command !== '/claim' && command !== '/unclaim') return;
+
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            const confirm = () => github.rest.reactions.createForIssueComment({
+              ...context.repo, comment_id: comment.id, content: '+1',
+            });
+            const reply = (body) => github.rest.issues.createComment({ ...issue, body });
+
+            // Read the issue again, because an earlier claim may have changed it.
+            const { data } = await github.rest.issues.get(issue);
+            if (data.state !== 'open') return;
+            const assignees = data.assignees.map((assignee) => assignee.login);
+
+            if (command === '/unclaim') {
+              if (!assignees.includes(user)) return reply(`@${user}, this issue isn't assigned to you.`);
+              await github.rest.issues.removeAssignees({ ...issue, assignees: [user] });
+              return confirm();
+            }
+
+            if (assignees.includes(user)) return confirm();
+            if (assignees.length > 0) {
+              return reply(`@${user}, ${assignees.join(' and ')} is already working on this. Ask here if you'd like to help, or pick another issue.`);
+            }
+
+            // GitHub ignores people that it can't assign instead of reporting an error.
+            const { data: updated } = await github.rest.issues.addAssignees({ ...issue, assignees: [user] });
+            if (!updated.assignees.some((assignee) => assignee.login === user)) {
+              return reply(`@${user}, GitHub didn't let me assign this issue to you. A maintainer will have to do it.`);
+            }
+            await confirm();

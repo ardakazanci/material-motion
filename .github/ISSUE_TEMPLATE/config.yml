@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Contribution guide
+  - name: Work on an existing issue
     url: https://github.com/ardakazanci/material-motion/blob/main/CONTRIBUTING.md
-    about: How issues, pull requests and labels work in this project.
+    about: How to claim an issue, and how pull requests and labels work in this project.
