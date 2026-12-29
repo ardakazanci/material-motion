@@ -14,7 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -22,16 +26,19 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 
 /**
- * Plays a transition between two contents, one frame at a time, and reads from the pixels how
- * visible each content is.
+ * Plays a transition between two contents, one frame at a time, and measures how visible and how
+ * large each content is.
  *
- * The contents are black on white and fill one half each, so they never cover each other.
+ * The contents are black on white and fill one half each, so they never cover each other. That way
+ * the alpha can be read from the pixels.
  */
-internal class AlphaProbe(
+internal class TransitionProbe(
     private val rule: ComposeContentTestRule,
     transform: () -> ContentTransform,
 ) {
     private var showSecond by mutableStateOf(false)
+    private var firstCoordinates: LayoutCoordinates? = null
+    private var secondCoordinates: LayoutCoordinates? = null
 
     init {
         rule.setContent {
@@ -39,9 +46,12 @@ internal class AlphaProbe(
                 AnimatedContent(
                     targetState = showSecond,
                     transitionSpec = { transform() },
-                    label = "AlphaProbe",
+                    label = "TransitionProbe",
                 ) { second ->
-                    Canvas(Modifier.size(20.dp)) {
+                    val trackPlacement = Modifier.onPlaced {
+                        if (second) secondCoordinates = it else firstCoordinates = it
+                    }
+                    Canvas(trackPlacement.size(20.dp)) {
                         val half = Size(size.width / 2, size.height)
                         val start = Offset(if (second) half.width else 0f, 0f)
                         drawRect(Color.Black, topLeft = start, size = half)
@@ -57,10 +67,10 @@ internal class AlphaProbe(
 
     fun showSecond() = show(second = true)
 
-    /** Advances by [count] frames and returns the alphas after each one. */
-    fun frames(count: Int): List<Alphas> = List(count) {
+    /** Advances by [count] frames and returns what each one looked like. */
+    fun frames(count: Int): List<Frame> = List(count) {
         rule.mainClock.advanceTimeByFrame()
-        alphas()
+        currentFrame()
     }
 
     private fun show(second: Boolean) = rule.runOnUiThread {
@@ -68,13 +78,20 @@ internal class AlphaProbe(
         Snapshot.sendApplyNotifications()
     }
 
-    private fun alphas(): Alphas {
+    private fun currentFrame(): Frame {
         val pixels = rule.onNodeWithTag(Tag).captureToImage().toPixelMap()
-        val y = pixels.height / 2
-        return Alphas(
-            first = 1f - pixels[pixels.width / 4, y].red,
-            second = 1f - pixels[pixels.width * 3 / 4, y].red,
+        return Frame(
+            first = ContentLook(pixels.alphaAt(pixels.width / 4), firstCoordinates.scale()),
+            second = ContentLook(pixels.alphaAt(pixels.width * 3 / 4), secondCoordinates.scale()),
         )
+    }
+
+    private fun PixelMap.alphaAt(x: Int): Float = 1f - this[x, height / 2].red
+
+    private fun LayoutCoordinates?.scale(): Float? {
+        if (this == null || !isAttached) return null
+        val bounds = findRootCoordinates().localBoundingBoxOf(this, clipBounds = false)
+        return bounds.width / size.width
     }
 
     private companion object {
@@ -82,6 +99,14 @@ internal class AlphaProbe(
     }
 }
 
-internal data class Alphas(val first: Float, val second: Float) {
-    val overlap: Float get() = minOf(first, second)
+internal data class Frame(val first: ContentLook, val second: ContentLook) {
+    val overlap: Float get() = minOf(first.alpha, second.alpha)
+}
+
+/** How a content looks in one frame. The [scale] is null while the content isn't composed. */
+internal data class ContentLook(val alpha: Float, val scale: Float?) {
+    companion object {
+        val Gone = ContentLook(alpha = 0f, scale = null)
+        val Shown = ContentLook(alpha = 1f, scale = 1f)
+    }
 }

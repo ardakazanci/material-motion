@@ -14,7 +14,7 @@
 Material 3 transition patterns for Jetpack Compose, driven by your theme's `MotionScheme`.
 
 > [!WARNING]
-> **Work in progress.** The transitions aren't implemented yet and nothing is published. Follow the [0.1.0 milestone](https://github.com/ardakazanci/material-motion/milestone/1) to see how far along it is.
+> **Work in progress.** Fade through is the only transition so far and nothing is published. Follow the [0.1.0 milestone](https://github.com/ardakazanci/material-motion/milestone/1) to see how far along it is.
 
 ## Why
 
@@ -27,7 +27,7 @@ Material Motion fills that gap. The patterns take their springs from the theme, 
 | Pattern | Use it for | Status |
 |---|---|---|
 | Shared axis | Steps and screens with a spatial relationship | Planned in [#4](https://github.com/ardakazanci/material-motion/issues/4) |
-| Fade through | Destinations without a strong relationship | Planned in [#5](https://github.com/ardakazanci/material-motion/issues/5) |
+| Fade through | Destinations without a strong relationship | Done in [#5](https://github.com/ardakazanci/material-motion/issues/5) |
 | Fade | Elements that enter or exit within the screen | Planned in [#6](https://github.com/ardakazanci/material-motion/issues/6) |
 | Container transform | A container that turns into another one | Planned in [#11](https://github.com/ardakazanci/material-motion/issues/11) |
 
