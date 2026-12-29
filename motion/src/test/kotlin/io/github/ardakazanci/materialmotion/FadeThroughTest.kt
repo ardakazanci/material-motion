@@ -40,7 +40,7 @@ internal class FadeThroughTest(
     @Test
     fun incomingContentGrowsFrom92PercentToFullSize() {
         probe.showSecond()
-        val scales = probe.frames(SettleFrames).mapNotNull { it.second.scale }
+        val scales = probe.frames(SettleFrames).mapNotNull { it.second.pose?.scale }
 
         assertEquals(0.92f, scales.first(), ScaleTolerance)
         assertEquals(0.92f, scales.min(), ScaleTolerance)
@@ -50,12 +50,12 @@ internal class FadeThroughTest(
     @Test
     fun outgoingContentKeepsItsSize() {
         probe.showSecond()
-        val firstLeaving = probe.frames(SettleFrames).mapNotNull { it.first.scale }
+        val firstLeaving = probe.frames(SettleFrames).mapNotNull { it.first.pose }
         probe.showFirst()
-        val secondLeaving = probe.frames(SettleFrames).mapNotNull { it.second.scale }
+        val secondLeaving = probe.frames(SettleFrames).mapNotNull { it.second.pose }
 
-        assertEquals(setOf(1f), firstLeaving.toSet())
-        assertEquals(setOf(1f), secondLeaving.toSet())
+        assertEquals(setOf(Pose()), firstLeaving.toSet())
+        assertEquals(setOf(Pose()), secondLeaving.toSet())
     }
 
     @Test
