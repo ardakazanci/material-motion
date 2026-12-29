@@ -2,6 +2,7 @@
 package io.github.ardakazanci.materialmotion {
 
   @androidx.compose.runtime.Stable public final class MaterialMotion {
+    method public androidx.compose.animation.ContentTransform fadeThrough();
   }
 
   public final class MaterialMotionKt {
