@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.svg">
-    <img src="docs/media/banner-light.svg" alt="Material Motion: an illustration of shared axis, fade through and container transform" width="100%">
-  </picture>
-</p>
-
 # Material Motion
 
 ![Status: work in progress](https://img.shields.io/badge/status-work_in_progress-d97706)
@@ -24,29 +17,108 @@ Material Motion fills that gap. The patterns take their springs from the theme, 
 
 ## Patterns
 
-| Pattern | Use it for | Status |
-|---|---|---|
-| Shared axis | Steps and screens with a spatial relationship | Done in [#4](https://github.com/ardakazanci/material-motion/issues/4) |
-| Fade through | Destinations without a strong relationship | Done in [#5](https://github.com/ardakazanci/material-motion/issues/5) |
-| Fade | Elements that enter or exit within the screen | Done in [#6](https://github.com/ardakazanci/material-motion/issues/6) |
-| Container transform | A container that turns into another one | Planned in [#11](https://github.com/ardakazanci/material-motion/issues/11) |
-
-## Usage
-
-The API can still change before the first release.
+The API can still change before the first release. Every example starts with the motion of the current theme:
 
 ```kotlin
 val motion = rememberMaterialMotion()
-
-AnimatedContent(
-    targetState = step,
-    transitionSpec = { motion.sharedAxisX(forward = targetState > initialState) },
-) { StepContent(it) }
 ```
 
-Run the `sample` app to try each transition with the standard and expressive motion schemes.
+### Shared axis
+
+For steps and screens with a spatial relationship. The content moves along the X, Y or Z axis, and `sharedAxisX` is mirrored in right-to-left layouts.
+
+<table>
+<tr>
+<td width="300">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/media/shared-axis-dark.webp">
+<img src="docs/media/shared-axis-light.webp" alt="Steps of a sign-up flow that slide sideways, slide vertically and scale" width="280">
+</picture>
+</td>
+<td>
+
+```kotlin
+AnimatedContent(
+    targetState = step,
+    transitionSpec = {
+        val forward = targetState > initialState
+        motion.sharedAxisX(forward)
+    },
+) { target ->
+    StepContent(target)
+}
+```
+
+</td>
+</tr>
+</table>
+
+Use `sharedAxisY` or `sharedAxisZ` in the same way for the other two axes.
+
+### Fade through
+
+For destinations without a strong relationship, such as those of a navigation bar.
+
+<table>
+<tr>
+<td width="300">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/media/fade-through-dark.webp">
+<img src="docs/media/fade-through-light.webp" alt="Destinations of a navigation bar that fade out before the next one fades in" width="280">
+</picture>
+</td>
+<td>
+
+```kotlin
+AnimatedContent(
+    targetState = destination,
+    transitionSpec = { motion.fadeThrough() },
+) { target ->
+    DestinationContent(target)
+}
+```
+
+</td>
+</tr>
+</table>
+
+### Fade
+
+For elements that enter or exit within the screen, such as a floating action button.
+
+<table>
+<tr>
+<td width="300">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/media/fade-dark.webp">
+<img src="docs/media/fade-light.webp" alt="A button that fades in when a list is scrolled down and fades out at the top" width="280">
+</picture>
+</td>
+<td>
+
+```kotlin
+AnimatedVisibility(
+    visible = isScrolledDown,
+    enter = motion.fadeEnter(),
+    exit = motion.fadeExit(),
+) {
+    ScrollToTopButton()
+}
+```
+
+</td>
+</tr>
+</table>
+
+### Container transform
+
+For a container that turns into another one. Planned in [#11](https://github.com/ardakazanci/material-motion/issues/11).
+
+## Usage
 
 The functions return the standard Compose transition types, so they fit into `AnimatedContent` and `AnimatedVisibility` without new containers.
+
+Run the `sample` app to try each transition with the standard and expressive motion schemes.
 
 ## Contributing
 

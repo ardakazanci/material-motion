@@ -35,6 +35,12 @@ If you changed the public API, update the signature file and commit it with your
 ./gradlew :motion:metalavaGenerateSignatureRelease
 ```
 
+If you changed how a transition or a sample screen looks, record the README animations again and commit them with your change:
+
+```bash
+./gradlew :sample:testDebugUnitTest --tests '*ReadmeRecordings' -PrecordReadme
+```
+
 ## 3. Merge
 
 A pull request is merged when CI passes and the "Done when" list of its issue is covered.
