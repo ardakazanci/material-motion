@@ -5,6 +5,13 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.MotionScheme
 
+/** The motion schemes that every transition is tested with, by name. */
+internal val testMotionSchemes: Map<String, MotionScheme> = mapOf(
+    "standard" to MotionScheme.standard(),
+    "expressive" to MotionScheme.expressive(),
+    "tween" to TweenMotionScheme,
+)
+
 /** A custom scheme without springs, so that every spec has a known duration. */
 internal object TweenMotionScheme : MotionScheme {
     override fun <T> defaultSpatialSpec(): FiniteAnimationSpec<T> = tween(300, easing = LinearEasing)

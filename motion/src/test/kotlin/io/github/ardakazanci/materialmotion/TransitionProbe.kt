@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
@@ -84,22 +83,17 @@ internal class TransitionProbe(
     }
 
     private fun currentFrame(): Frame {
-        val pixels = rule.onNodeWithTag(Tag).captureToImage().toPixelMap()
+        val probe = rule.onNodeWithTag(Tag)
+        val pixels = probe.captureToImage().toPixelMap()
         return Frame(
-            first = ContentLook(pixels.alphaAt(pixels.width / 4), firstCoordinates.pose()),
-            second = ContentLook(pixels.alphaAt(pixels.width * 3 / 4), secondCoordinates.pose()),
-        )
-    }
-
-    private fun PixelMap.alphaAt(x: Int): Float = 1f - this[x, height / 2].red
-
-    private fun LayoutCoordinates?.pose(): Pose? {
-        if (this == null || !isAttached) return null
-        val probe = rule.onNodeWithTag(Tag).fetchSemanticsNode().layoutInfo.coordinates
-        val bounds = probe.localBoundingBoxOf(this, clipBounds = false)
-        return Pose(
-            offset = bounds.center - Offset(size.width / 2f, size.height / 2f),
-            scale = bounds.width / size.width,
+            first = ContentLook(
+                alpha = pixels.alphaAt(pixels.width / 4),
+                pose = firstCoordinates?.poseIn(probe),
+            ),
+            second = ContentLook(
+                alpha = pixels.alphaAt(pixels.width * 3 / 4),
+                pose = secondCoordinates?.poseIn(probe),
+            ),
         )
     }
 
@@ -111,14 +105,3 @@ internal class TransitionProbe(
 internal data class Frame(val first: ContentLook, val second: ContentLook) {
     val overlap: Float get() = minOf(first.alpha, second.alpha)
 }
-
-/** How a content looks in one frame. The [pose] is null while the content isn't composed. */
-internal data class ContentLook(val alpha: Float, val pose: Pose?) {
-    companion object {
-        val Gone = ContentLook(alpha = 0f, pose = null)
-        val Shown = ContentLook(alpha = 1f, pose = Pose())
-    }
-}
-
-/** Where a content is and how large it is, compared to its place at rest. */
-internal data class Pose(val offset: Offset = Offset.Zero, val scale: Float = 1f)

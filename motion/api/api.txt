@@ -2,6 +2,8 @@
 package io.github.ardakazanci.materialmotion {
 
   @androidx.compose.runtime.Stable public final class MaterialMotion {
+    method public androidx.compose.animation.EnterTransition fadeEnter();
+    method public androidx.compose.animation.ExitTransition fadeExit();
     method public androidx.compose.animation.ContentTransform fadeThrough();
     method public androidx.compose.animation.ContentTransform sharedAxisX(boolean forward);
     method public androidx.compose.animation.ContentTransform sharedAxisY(boolean forward);

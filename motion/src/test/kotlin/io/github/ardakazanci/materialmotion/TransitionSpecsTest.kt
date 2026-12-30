@@ -36,6 +36,24 @@ internal class TransitionSpecsTest {
     fun sharedAxisZ() = assertSharedAxisSpecs { sharedAxisZ(forward = true) }
 
     @Test
+    fun fade() {
+        val motion = MaterialMotion(TweenMotionScheme, Density(1f), LayoutDirection.Ltr)
+        val probe = VisibilityProbe(rule, motion.fadeEnter(), motion.fadeExit())
+
+        probe.show()
+        val entering = probe.frames(40)
+        probe.hide()
+        val exiting = probe.frames(40)
+
+        val fadeInEnd = entering.millisUntil { it.alpha == 1f }
+        val scaleEnd = entering.millisUntil { it.pose == Pose() }
+        val fadeOutEnd = exiting.millisUntil { it == ContentLook.Gone }
+        assertEquals("Fade in, fast effects", 100f, fadeInEnd, TwoFrames)
+        assertEquals("Scale, fast spatial", 200f, scaleEnd, TwoFrames)
+        assertEquals("Fade out, fast effects", 100f, fadeOutEnd, TwoFrames)
+    }
+
+    @Test
     fun slideDistanceFollowsTheDensity() {
         val frames = play(Density(3f)) { sharedAxisX(forward = true) }
 
@@ -73,7 +91,7 @@ internal class TransitionSpecsTest {
         assertEquals("Enter, default spatial", 100f + 300f, enterEnd, TwoFrames)
     }
 
-    private fun List<Frame>.millisUntil(finished: (Frame) -> Boolean): Float =
+    private fun <T> List<T>.millisUntil(finished: (T) -> Boolean): Float =
         indexOfFirst(finished) * FrameMillis
 
     private companion object {

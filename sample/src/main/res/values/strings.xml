@@ -40,4 +40,9 @@
         <item>Reading history</item>
         <item>Account settings</item>
     </string-array>
+
+    <string name="fade">Fade</string>
+    <string name="fade_description">Elements that enter or exit within the screen</string>
+    <string name="article">Article %1$d</string>
+    <string name="scroll_to_top">Scroll to top</string>
 </resources>
