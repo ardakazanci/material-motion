@@ -118,16 +118,10 @@ internal class SharedAxisTest(
             SharedAxisCase("Z", MaterialMotion::sharedAxisZ, false, enterFrom = inFront, exitTo = behind),
         )
 
-        private val schemes = mapOf(
-            "standard" to MotionScheme.standard(),
-            "expressive" to MotionScheme.expressive(),
-            "tween" to TweenMotionScheme,
-        )
-
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, {1}")
         fun parameters(): List<Array<Any>> = cases.flatMap { case ->
-            schemes.map { (name, scheme) -> arrayOf(case, name, scheme) }
+            testMotionSchemes.map { (name, scheme) -> arrayOf(case, name, scheme) }
         }
     }
 }

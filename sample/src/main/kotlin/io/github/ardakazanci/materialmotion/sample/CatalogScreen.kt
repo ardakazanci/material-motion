@@ -37,6 +37,11 @@ fun CatalogScreen(onScreenClick: (Screen) -> Unit, modifier: Modifier = Modifier
             description = R.string.fade_through_description,
             onClick = { onScreenClick(Screen.FadeThrough) },
         )
+        PatternCard(
+            title = R.string.fade,
+            description = R.string.fade_description,
+            onClick = { onScreenClick(Screen.Fade) },
+        )
     }
 }
 

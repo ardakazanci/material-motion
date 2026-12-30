@@ -89,6 +89,7 @@ private fun SampleScaffold(
                 Screen.Catalog -> CatalogScreen(onScreenClick = onScreenChange)
                 Screen.SharedAxis -> SharedAxisScreen()
                 Screen.FadeThrough -> FadeThroughScreen()
+                Screen.Fade -> FadeScreen()
             }
         }
     }

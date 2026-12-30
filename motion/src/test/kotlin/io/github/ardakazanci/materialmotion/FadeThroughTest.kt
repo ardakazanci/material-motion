@@ -87,10 +87,7 @@ internal class FadeThroughTest(
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun schemes(): List<Array<Any>> = listOf(
-            arrayOf("standard", MotionScheme.standard()),
-            arrayOf("expressive", MotionScheme.expressive()),
-            arrayOf("tween", TweenMotionScheme),
-        )
+        fun schemes(): List<Array<Any>> =
+            testMotionSchemes.map { (name, scheme) -> arrayOf(name, scheme) }
     }
 }

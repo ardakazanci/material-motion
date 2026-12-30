@@ -28,6 +28,7 @@ private val SharedAxisSlideDistance = 30.dp
 private const val SharedAxisBehindScale = 0.8f
 private const val SharedAxisInFrontScale = 1.1f
 private const val FadeThroughInitialScale = 0.92f
+private const val FadeInitialScale = 0.8f
 
 /**
  * Material 3 transition patterns that take their springs from the theme.
@@ -105,6 +106,28 @@ public class MaterialMotion internal constructor(
         enter = scaleIn(incomingSpatialSpec(), initialScale = FadeThroughInitialScale),
         exit = ExitTransition.None,
     )
+
+    /**
+     * Fades an element in while it grows to its full size.
+     *
+     * Use it with `AnimatedVisibility`, together with [fadeExit], for an element that enters within
+     * the screen, such as a floating action button. To replace one content with another, use
+     * [fadeThrough] or a shared axis transition instead.
+     *
+     * Compose clips an element to its bounds while it fades. If the element has a shadow, add
+     * padding around it inside `AnimatedVisibility`.
+     */
+    public fun fadeEnter(): EnterTransition =
+        fadeIn(motionScheme.fastEffectsSpec()) +
+            scaleIn(motionScheme.fastSpatialSpec(), initialScale = FadeInitialScale)
+
+    /**
+     * Fades an element out without changing its size, so that it draws less attention than when it
+     * entered.
+     *
+     * Use it with `AnimatedVisibility`, together with [fadeEnter].
+     */
+    public fun fadeExit(): ExitTransition = fadeOut(fadeOutSpec())
 
     /** Adds [enter] and [exit] to a fade out that is followed by a fade in. */
     private fun fadeThroughWith(enter: EnterTransition, exit: ExitTransition): ContentTransform {
