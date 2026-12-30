@@ -54,6 +54,16 @@ If you changed how a transition or a sample screen looks, record the README anim
 
 A pull request is merged when CI passes and the "Done when" list of its issue is covered.
 
+## Releases
+
+This part is for maintainers. A version on Maven Central can't be changed or removed, so the last step is done by hand.
+
+1. Open a pull request that removes `-SNAPSHOT` from `VERSION_NAME` in `gradle.properties` and renames `Unreleased` in the changelog to the version and date, such as `## 0.1.0 - 2027-01-15`.
+2. After the merge, tag that commit on `main` with the version, such as `v0.1.0`, and push the tag. The release workflow tests and signs the library, uploads it without publishing it, and drafts a GitHub Release with the notes from the changelog.
+3. Check the upload under [Deployments](https://central.sonatype.com/publishing/deployments) and publish it. It can be downloaded about half an hour later.
+4. Publish the drafted GitHub Release.
+5. Open a pull request that sets the next `-SNAPSHOT` version and adds an empty `Unreleased` section.
+
 ## Labels
 
 | Label | Meaning |
