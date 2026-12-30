@@ -1,3 +1,43 @@
 <resources>
     <string name="app_name">Material Motion</string>
+    <string name="back">Back</string>
+    <string name="expressive">Expressive</string>
+
+    <string name="shared_axis">Shared axis</string>
+    <string name="shared_axis_description">Steps and screens with a spatial relationship</string>
+    <string name="axis_x">X</string>
+    <string name="axis_y">Y</string>
+    <string name="axis_z">Z</string>
+    <string name="step_counter">Step %1$d of %2$d</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="step_account">Create your account</string>
+    <string name="step_account_description">Your progress is saved and follows you to every device.</string>
+    <string name="step_interests">Choose your interests</string>
+    <string name="step_interests_description">Pick a few topics to fill your home screen.</string>
+    <string name="step_notifications">Turn on notifications</string>
+    <string name="step_notifications_description">Hear about new articles as soon as they are published.</string>
+    <string name="step_done">You\'re all set</string>
+    <string name="step_done_description">Everything is ready. You can change your choices later.</string>
+
+    <string name="fade_through">Fade through</string>
+    <string name="fade_through_description">Destinations without a strong relationship</string>
+    <string name="home">Home</string>
+    <string name="search">Search</string>
+    <string name="profile">Profile</string>
+    <string-array name="home_items">
+        <item>Morning briefing</item>
+        <item>Continue reading</item>
+        <item>New this week</item>
+        <item>Saved for later</item>
+    </string-array>
+    <string-array name="search_items">
+        <item>Architecture</item>
+        <item>Photography</item>
+        <item>Travel</item>
+    </string-array>
+    <string-array name="profile_items">
+        <item>Reading history</item>
+        <item>Account settings</item>
+    </string-array>
 </resources>
