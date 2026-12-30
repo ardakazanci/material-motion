@@ -31,3 +31,34 @@ jobs:
         run: |
           ./gradlew :motion:metalavaGenerateSignatureRelease
           git diff --exit-code motion/api
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # On a pull request this is a merge commit. Its first parent is the target branch.
+          fetch-depth: 2
+      - name: Remind about the changelog
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          if grep -qx 'motion/api/api.txt' <<< "$changed" && ! grep -qx 'CHANGELOG.md' <<< "$changed"; then
+            echo "::warning file=motion/api/api.txt,title=Changelog entry missing::The public API changed. If users will notice, add an entry to CHANGELOG.md."
+          fi
+      - name: Check links within the repository
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --verbose --no-progress --offline --include-fragments './**/*.md'
+      # Other sites can be down or block CI, so these links only cause a warning.
+      - name: Check links to other sites
+        id: external
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --verbose --no-progress --scheme https --scheme http --accept 200..=299,403,429 './**/*.md'
+          fail: false
+      - name: Warn about links to other sites
+        if: steps.external.outputs.exit_code != '0'
+        run: echo "::warning title=Links to other sites::Some links could not be opened. The summary of this run lists them."

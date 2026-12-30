@@ -35,6 +35,15 @@ If you changed the public API, update the signature file and commit it with your
 ./gradlew :motion:metalavaGenerateSignatureRelease
 ```
 
+If people who use the library will notice your change, add it to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) and link your pull request:
+
+| Needs an entry | Doesn't need an entry |
+|---|---|
+| New API | CI and build changes |
+| Fixes | Tests |
+| Breaking changes, with what to do about them | Internal refactoring |
+| | The sample app and documentation |
+
 If you changed how a transition or a sample screen looks, record the README animations again and commit them with your change:
 
 ```bash
