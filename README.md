@@ -1,13 +1,10 @@
 # Material Motion
 
-![Status: work in progress](https://img.shields.io/badge/status-work_in_progress-d97706)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.ardakazanci/material-motion?color=0b7a55)](https://central.sonatype.com/artifact/io.github.ardakazanci/material-motion)
 ![Minimum SDK 24](https://img.shields.io/badge/min_SDK-24-0052cc)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-6750a4)](LICENSE.md)
 
 Material 3 transition patterns for Jetpack Compose, driven by your theme's `MotionScheme`.
-
-> [!WARNING]
-> **Work in progress.** Shared axis, fade through and fade work, but nothing is published yet. Follow the [0.1.0 milestone](https://github.com/ardakazanci/material-motion/milestone/1) to see how far along it is.
 
 ## Why
 
@@ -15,9 +12,21 @@ Compose Material 3 already answers how things should move: `MaterialTheme.motion
 
 Material Motion fills that gap. The patterns take their springs from the theme, so switching to `MotionScheme.expressive()` changes every transition with it.
 
+## Installation
+
+```kotlin
+dependencies {
+    implementation("io.github.ardakazanci:material-motion:0.1.0")
+}
+```
+
+Your app needs `minSdk` 24, `compileSdk` 37.1 and Android Gradle Plugin 9.1, or newer. The library brings Compose BOM 2026.12.00 with it, which replaces an older BOM in your app.
+
+The API can still change before 1.0. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+
 ## Patterns
 
-The API can still change before the first release. Every example starts with the motion of the current theme:
+Every example starts with the motion of the current theme:
 
 ```kotlin
 val motion = rememberMaterialMotion()
