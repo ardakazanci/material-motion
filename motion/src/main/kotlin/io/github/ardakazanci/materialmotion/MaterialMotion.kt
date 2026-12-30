@@ -1,9 +1,17 @@
 package io.github.ardakazanci.materialmotion
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
@@ -14,7 +22,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 
+private val SharedAxisSlideDistance = 30.dp
+private const val SharedAxisBehindScale = 0.8f
+private const val SharedAxisInFrontScale = 1.1f
 private const val FadeThroughInitialScale = 0.92f
 
 /**
@@ -29,20 +41,89 @@ public class MaterialMotion internal constructor(
     internal val layoutDirection: LayoutDirection,
 ) {
     /**
+     * Slides both contents horizontally while it fades through from one to the other.
+     *
+     * Use it between contents that sit side by side, such as the steps of an onboarding flow. When
+     * the contents have no spatial relationship, use [fadeThrough] instead.
+     *
+     * @param forward true to move on to the next content, which comes in from the end of the layout,
+     * or false to go back. The direction is mirrored in right-to-left layouts.
+     */
+    public fun sharedAxisX(forward: Boolean): ContentTransform {
+        val towardsNext = if (layoutDirection == LayoutDirection.Ltr) forward else !forward
+        val offset = slideOffset(towardsNext)
+        return fadeThroughWith(
+            enter = slideInHorizontally(incomingSpatialSpec()) { offset },
+            exit = slideOutHorizontally(outgoingSpatialSpec()) { -offset },
+        )
+    }
+
+    /**
+     * Slides both contents vertically while it fades through from one to the other.
+     *
+     * Use it between contents that sit above each other, such as the steps of a vertical stepper.
+     * When the contents have no spatial relationship, use [fadeThrough] instead.
+     *
+     * @param forward true to move on to the next content, which comes in from below, or false to go
+     * back.
+     */
+    public fun sharedAxisY(forward: Boolean): ContentTransform {
+        val offset = slideOffset(forward)
+        return fadeThroughWith(
+            enter = slideInVertically(incomingSpatialSpec()) { offset },
+            exit = slideOutVertically(outgoingSpatialSpec()) { -offset },
+        )
+    }
+
+    /**
+     * Scales both contents while it fades through from one to the other.
+     *
+     * Use it between contents on different levels of a hierarchy, such as a list and the details of
+     * one of its items. When the contents have no such relationship, use [fadeThrough] instead.
+     *
+     * @param forward true to go one level deeper, where both contents grow, or false to go back,
+     * where both contents shrink.
+     */
+    public fun sharedAxisZ(forward: Boolean): ContentTransform {
+        val enterFrom = if (forward) SharedAxisBehindScale else SharedAxisInFrontScale
+        val exitTo = if (forward) SharedAxisInFrontScale else SharedAxisBehindScale
+        return fadeThroughWith(
+            enter = scaleIn(incomingSpatialSpec(), initialScale = enterFrom),
+            exit = scaleOut(outgoingSpatialSpec(), targetScale = exitTo),
+        )
+    }
+
+    /**
      * Fades the outgoing content out, and then fades the incoming content in while it grows
      * slightly to its full size.
      *
      * Use it between contents without a strong relationship, such as the destinations of a bottom
-     * navigation bar. When the contents have a spatial or navigational relationship, such as the
-     * steps of an onboarding flow, use a shared axis transition instead.
+     * navigation bar. When the contents have a spatial or navigational relationship, use
+     * [sharedAxisX], [sharedAxisY] or [sharedAxisZ] instead.
      */
-    public fun fadeThrough(): ContentTransform {
-        val fadeOutSpec = motionScheme.fastEffectsSpec<Float>()
-        val fadeInSpec = motionScheme.defaultEffectsSpec<Float>().startingAfter(fadeOutSpec)
-        val scaleInSpec = motionScheme.defaultSpatialSpec<Float>().startingAfter(fadeOutSpec)
+    public fun fadeThrough(): ContentTransform = fadeThroughWith(
+        enter = scaleIn(incomingSpatialSpec(), initialScale = FadeThroughInitialScale),
+        exit = ExitTransition.None,
+    )
 
-        val enter = fadeIn(fadeInSpec) + scaleIn(scaleInSpec, FadeThroughInitialScale)
-        return enter togetherWith fadeOut(fadeOutSpec)
+    /** Adds [enter] and [exit] to a fade out that is followed by a fade in. */
+    private fun fadeThroughWith(enter: EnterTransition, exit: ExitTransition): ContentTransform {
+        val fadeIn = fadeIn(motionScheme.defaultEffectsSpec<Float>().startingAfter(fadeOutSpec()))
+        val fadeOut = fadeOut(fadeOutSpec())
+        return fadeIn + enter togetherWith fadeOut + exit
+    }
+
+    private fun fadeOutSpec(): FiniteAnimationSpec<Float> = motionScheme.fastEffectsSpec()
+
+    private fun <T> outgoingSpatialSpec(): FiniteAnimationSpec<T> = motionScheme.defaultSpatialSpec()
+
+    /** Waits for the fade out, because the incoming content can't be seen moving before that. */
+    private fun <T> incomingSpatialSpec(): FiniteAnimationSpec<T> =
+        motionScheme.defaultSpatialSpec<T>().startingAfter(fadeOutSpec())
+
+    private fun slideOffset(positive: Boolean): Int {
+        val distance = with(density) { SharedAxisSlideDistance.roundToPx() }
+        return if (positive) distance else -distance
     }
 }
 
