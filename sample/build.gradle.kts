@@ -30,6 +30,24 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
+}
+
+// Run with -PrecordReadme to write the README recordings to docs/media.
+val recordReadme = providers.gradleProperty("recordReadme").isPresent
+val mediaDirectory = rootProject.layout.projectDirectory.dir("docs/media").asFile.path
+
+tasks.withType<Test>().configureEach {
+    if (recordReadme) {
+        systemProperty("recordings.directory", mediaDirectory)
+        outputs.upToDateWhen { false }
+        outputs.cacheIf { false }
+    }
 }
 
 dependencies {
@@ -41,4 +59,9 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }
