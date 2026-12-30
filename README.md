@@ -44,6 +44,8 @@ AnimatedContent(
 ) { StepContent(it) }
 ```
 
+Run the `sample` app to try each transition with the standard and expressive motion schemes.
+
 The functions return the standard Compose transition types, so they fit into `AnimatedContent` and `AnimatedVisibility` without new containers.
 
 ## Contributing
