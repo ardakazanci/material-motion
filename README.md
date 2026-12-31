@@ -1,8 +1,10 @@
-# Material Motion
+# Material Motion for Jetpack Compose
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.ardakazanci/material-motion?color=0b7a55)](https://central.sonatype.com/artifact/io.github.ardakazanci/material-motion)
 ![Minimum SDK 24](https://img.shields.io/badge/min_SDK-24-0052cc)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-6750a4)](LICENSE.md)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ardakazanci)
+[![Support on Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-FFDD00?logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/ardakazanci)
 
 Material 3 transition patterns for Jetpack Compose, driven by your theme's `MotionScheme`.
 
