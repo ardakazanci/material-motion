@@ -64,4 +64,10 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+
+    constraints {
+        libs.bundles.patched.build.tools.get().forEach {
+            "androidLintTool"(it)
+        }
+    }
 }

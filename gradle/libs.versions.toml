@@ -1,12 +1,20 @@
 [versions]
 activityCompose = "1.13.1"
 agp = "9.5.3"
+bouncycastle = "1.86"
+commonsLang3 = "3.18.0"
 composeBom = "2026.12.00"
+guava = "33.7.2-jre"
+httpclient = "4.5.14"
+jackson = "2.18.11"
+jdom2 = "2.0.6.1"
+jose4j = "0.9.6"
 junit = "4.13.2"
 kotlin = "2.5.0"
 mavenPublish = "0.37.0"
 metalava = "0.5.1"
 robolectric = "4.18.1"
+wire = "6.4.5"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -20,6 +28,34 @@ androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+
+# Used by the build tools only, never by the library or the sample app.
+patched-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
+patched-bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+patched-commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commonsLang3" }
+patched-guava = { module = "com.google.guava:guava", version.ref = "guava" }
+patched-httpclient = { module = "org.apache.httpcomponents:httpclient", version.ref = "httpclient" }
+patched-jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jackson" }
+patched-jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+patched-jdom2 = { module = "org.jdom:jdom2", version.ref = "jdom2" }
+patched-jose4j = { module = "org.bitbucket.b_c:jose4j", version.ref = "jose4j" }
+patched-wire-runtime = { module = "com.squareup.wire:wire-runtime", version.ref = "wire" }
+
+[bundles]
+# Minimum versions without known vulnerabilities, for what AGP, Lint and Metalava bring in.
+# Remove an entry once the tools depend on a fixed version themselves.
+patched-build-tools = [
+    "patched-bcpkix",
+    "patched-bcprov",
+    "patched-commons-lang3",
+    "patched-guava",
+    "patched-httpclient",
+    "patched-jackson-core",
+    "patched-jackson-databind",
+    "patched-jdom2",
+    "patched-jose4j",
+    "patched-wire-runtime",
+]
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
