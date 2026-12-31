@@ -41,6 +41,13 @@ metalava {
     filename = "api/api.txt"
 }
 
+// The Metalava plugin adds its configuration late, so it can't be named in the dependencies block.
+configurations.matching { it.name == "androidLintTool" || it.name == "metalava" }.configureEach {
+    libs.bundles.patched.build.tools.get().forEach {
+        dependencyConstraints.add(project.dependencies.constraints.create(it))
+    }
+}
+
 dependencies {
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.animation)
