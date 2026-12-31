@@ -1,0 +1,30 @@
+version: 2
+
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    labels: ['scope: tooling']
+    groups:
+      # Separate, because the Compose BOM and animation library reach people who use the library.
+      # The BOM is versioned by date, so this group also takes major updates.
+      androidx:
+        patterns: ['androidx.*']
+      # A major update of a build tool gets its own pull request.
+      tooling:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    labels: ['scope: tooling']
+    groups:
+      actions:
+        patterns: ['*']
